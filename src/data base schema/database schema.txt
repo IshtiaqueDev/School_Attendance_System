@@ -1,0 +1,61 @@
+
+
+
+create database school_attendance_system;
+
+
+CREATE TABLE `attendance` (
+  `attendance_id` int NOT NULL AUTO_INCREMENT,
+  `class_name` varchar(50) NOT NULL,
+  `roll_number` varchar(20) NOT NULL,
+  `attendance_date` date NOT NULL,
+  `status` enum('Present','Absent') NOT NULL,
+  PRIMARY KEY (`attendance_id`),
+  KEY `roll_number` (`roll_number`),
+  CONSTRAINT `attendance_ibfk_1` FOREIGN KEY (`roll_number`) REFERENCES `students` (`roll_number`) ON DELETE CASCADE
+) ;
+
+
+
+--
+-- Table structure for table `class_schedule`
+--
+
+
+CREATE TABLE `class_schedule` (
+  `class_id` int NOT NULL AUTO_INCREMENT,
+  `class_name` varchar(50) DEFAULT NULL,
+  `subject` varchar(100) DEFAULT NULL,
+  `schedule_time` varchar(50) DEFAULT NULL,
+  PRIMARY KEY (`class_id`)
+);
+--
+-- Table structure for table `students`
+--
+
+
+
+
+CREATE TABLE `students` (
+  `student_id` int NOT NULL AUTO_INCREMENT,
+  `name` varchar(100) NOT NULL,
+  `roll_number` varchar(20) NOT NULL,
+  `class_name` varchar(50) NOT NULL,
+  PRIMARY KEY (`student_id`),
+  UNIQUE KEY `roll_number` (`roll_number`)
+);
+
+-- Table structure for table `users`
+--
+
+
+
+CREATE TABLE `users` (
+  `user_id` int NOT NULL AUTO_INCREMENT,
+  `username` varchar(50) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `role` enum('Admin','Teacher','Student') NOT NULL,
+  PRIMARY KEY (`user_id`),
+  UNIQUE KEY `username` (`username`)
+) ;
+
